@@ -65,7 +65,7 @@ export const roles: Role[] = [
 		summary:
 			"Led the design and build of a system that handles pending orders automatically.",
 		points: [
-			"Cut staffing costs by $20k a month and improved the customer's experience.",
+			"Cut staffing costs by $20,000 a month and improved the customer's experience.",
 			"Built the system with Node.js, AWS Lambda and Firebase Realtime Database.",
 			"Worked with product and design to rebrand the whole dashboard that restaurants and employees use.",
 		],

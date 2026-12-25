@@ -36,10 +36,11 @@ const icons: Record<string, typeof GitHub> = { GitHub, LinkedIn };
 			</p>
 			<address>
 				<span class="email">
-					<a href={email.href}>{email.label}</a>
+					<a href={email.href} id="address">{email.label}</a>
 					<button type="button" id="copy" data-email={email.label} aria-label="Copy email address" title="Copy email address">
 						<Copy aria-hidden="true" /><Check aria-hidden="true" />
 					</button>
+					<span class="notice" role="status" id="status"></span>
 				</span>
 				{links.map(({ label, href }) => {
 					const Icon = icons[label];
@@ -50,7 +51,6 @@ const icons: Record<string, typeof GitHub> = { GitHub, LinkedIn };
 					);
 				})}
 			</address>
-			<span class="sr-only" role="status" id="status"></span>
 		</header>
 		<div class="workspace">
 			<div class="main">

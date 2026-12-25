@@ -33,6 +33,8 @@ Tasks are defined in `moon.yml`, not in `package.json`. CI runs `check`, `typech
 
 Jobs, projects, quotes and links are in `src/data/profile.ts`. List roles oldest first. The page shows them newest first. The Pulsar bullets are placeholder text for now.
 
+`public/share.png` is the preview image for shared links. It is a screenshot of the timeline, so replace it when a role changes.
+
 ## Hosting
 
 GitHub Pages still serves the old site at https://jacobdrury.com from the root of `master`. Don't merge this branch into `master`, because Pages would publish the source files.

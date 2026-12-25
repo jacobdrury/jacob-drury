@@ -21,32 +21,34 @@ const companyFor = (quote: (typeof quotes)[number]) =>
 			</button>
 		))}
 	</div>
-	<div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
-		<ul class="work">
-			{projects.map(({ name, text, href }) => (
-				<li>
-					<a href={href}>
-						<span class="work-name">{name}</span>
-						<span class="work-text">{text}</span>
-						<span class="work-repo mono">{path(href)}</span>
-					</a>
-				</li>
-			))}
-		</ul>
-	</div>
-	<div class="panel notes" id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
-		{quotes.map((quote) => {
-			const company = companyFor(quote);
-			return (
-				<div>
-					<Quote quote={quote} />
-					{company && (
-						<button type="button" class="jump hued" style={`--h:${company.hue}`} data-select={company.id}>
-							Show {company.title} on the timeline
-						</button>
-					)}
-				</div>
-			);
-		})}
+	<div class="panels">
+		<div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
+			<ul class="work">
+				{projects.map(({ name, text, href }) => (
+					<li>
+						<a href={href}>
+							<span class="work-name">{name}</span>
+							<span class="work-text">{text}</span>
+							<span class="work-repo mono">{path(href)}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+		<div class="panel notes" id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+			{quotes.map((quote) => {
+				const company = companyFor(quote);
+				return (
+					<div>
+						<Quote quote={quote} />
+						{company && (
+							<button type="button" class="jump hued" style={`--h:${company.hue}`} data-select={company.id}>
+								Show {company.title} on the timeline
+							</button>
+						)}
+					</div>
+				);
+			})}
+		</div>
 	</div>
 </section>

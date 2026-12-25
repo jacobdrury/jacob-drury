@@ -1,5 +1,9 @@
 ---
 import { employer, jobTitle, name } from "@/data/profile";
+
+const title = `${name}, ${jobTitle}`;
+const description = `${name} is a ${jobTitle.toLowerCase()} at ${employer}. See his roles, projects and notes from managers.`;
+const image = new URL("/share.png", Astro.site);
 ---
 
 <!doctype html>
@@ -7,13 +11,24 @@ import { employer, jobTitle, name } from "@/data/profile";
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{`${name}, ${jobTitle}`}</title>
-		<meta name="description" content={`${name} is a ${jobTitle.toLowerCase()} at ${employer}.`} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={Astro.site} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.site} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={image} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={`A timeline of ${name}'s roles`} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="color-scheme" content="dark" />
 		<meta name="theme-color" content="#161924" />
 		<!-- Remove when the site goes live. -->
 		<meta name="robots" content="noindex" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	</head>
 	<body>
 		<slot />

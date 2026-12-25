@@ -21,7 +21,8 @@ interface Props {
 
 const { selected } = Astro.props;
 const ticks = Array.from(
-	{ length: Math.floor(now) - Math.ceil(domain.start) + 1 },
+	// Five more years, so the page stays right between builds.
+	{ length: Math.floor(now) - Math.ceil(domain.start) + 61 },
 	(_, i) => Math.ceil(domain.start) + i,
 );
 const tickKind = (at: number) =>
@@ -37,7 +38,7 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 			<span class="fine">Scroll to zoom, drag to pan.</span>
 			<span class="wide"><kbd>&uarr;</kbd><kbd>&darr;</kbd> walk, <kbd>Enter</kbd> open, <kbd>Z</kbd> zoom to span</span>
 		</p>
-		<output class="range mono" id="range">{formatMonth(firstStart)} to now</output>
+		<span class="range mono" id="range">{formatMonth(firstStart)} to now</span>
 		<div class="zoom">
 			<button type="button" data-zoom="out" aria-label="Zoom out"><Minus aria-hidden="true" /></button>
 			<button type="button" data-zoom="in" aria-label="Zoom in"><Plus aria-hidden="true" /></button>
@@ -46,7 +47,7 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 	</div>
 
 	<div class="overview">
-		<p class="overview-label">Drag to select a range</p>
+		<p class="overview-label">Drag here to select a range</p>
 		<div class="minimap" id="minimap">
 			<div class="mini-spans" aria-hidden="true">
 				{spans.map((span) => (
@@ -60,10 +61,10 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 		</div>
 	</div>
 
-	<div class="plot" id="plot">
+	<div class="plot" id="plot" data-level="year">
 		<div class="scale" aria-hidden="true">
 			{ticks.map((at) => (
-				<span class="tick" data-kind={tickKind(at)} style={`--at:${at}`}>
+				<span class="tick" data-kind={tickKind(at)} style={`--at:${at}`} hidden={at > now}>
 					<b>{at % 12 === 0 ? yearOf(at) : monthName(at)}</b>
 				</span>
 			))}
@@ -73,7 +74,7 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 		<div class="rows" id="rows" role="tree" aria-label="Companies and roles, newest first" aria-describedby="keys">
 			{spans.map((span) => (
 				<div
-					class:list={["row", "hued", span.parent ? "role" : "company", !span.end && "open", span.college && "college"]}
+					class:list={["row", "hued", span.parent ? "role" : "company", !span.end && "open before", span.college && "college outside"]}
 					style={spanStyle(span)}
 					id={span.id}
 					data-parent={span.parent}

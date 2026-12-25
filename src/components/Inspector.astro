@@ -25,7 +25,7 @@ const { selected } = Astro.props;
 	</div>
 	<div class="inspector-body">
 		{spans.map((span) => (
-			<article class="hued" style={spanStyle(span)} data-span={span.id} hidden={span.id !== selected} aria-labelledby={`${span.id}-title`}>
+			<article class:list={["hued", span.college && "college"]} style={spanStyle(span)} data-span={span.id} hidden={span.id !== selected} aria-labelledby={`${span.id}-title`}>
 				{span.parent && (
 					<button type="button" class="parent" data-select={span.parent}>{span.company}</button>
 				)}
@@ -40,7 +40,7 @@ const { selected } = Astro.props;
 				<h3>{span.parent ? `Roles at ${span.company}` : "Roles"}</h3>
 				<ul class="children">
 					{rolesAt(span).map((role) => (
-						<li class="hued" style={spanStyle(role)}>
+						<li class:list={["hued", role.college && "college"]} style={spanStyle(role)}>
 							<button type="button" data-select={role.id} aria-current={role.id === span.id ? "true" : undefined}>
 								<span>{role.title}</span>
 								<span class="mono"><Duration span={role} /></span>
