@@ -1,4 +1,4 @@
-# Lint, typecheck, and build via moon ci.
+# Lint, typecheck, and build via moon ci, then deploy to Cloudflare.
 name: CI
 
 on:
@@ -8,6 +8,7 @@ on:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Never interrupt a deploy from main.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
@@ -28,9 +29,27 @@ jobs:
         with:
           auto-install: true
 
-      - run: moon ci :check :typecheck :build
+      # By default moon also runs tasks that depend on these, which would deploy.
+      - run: moon ci :check :typecheck :build --downstream=none
 
       - uses: moonrepo/run-report-action@v1.10.0
         if: github.event_name == 'pull_request' && (success() || failure())
         with:
           access-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Deploys stay off until the CLOUDFLARE_ACCOUNT_ID variable is set.
+      - name: Deploy
+        if: vars.CLOUDFLARE_ACCOUNT_ID && github.event_name == 'push'
+        run: moon run :deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      # Forks can't read the token. The preview link is in this step's log.
+      - name: Preview
+        if: vars.CLOUDFLARE_ACCOUNT_ID && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: moon run :deploy-preview -- --preview-alias "pr-${PR_NUMBER}"
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

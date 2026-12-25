@@ -1,0 +1,61 @@
+---
+import ArrowDown from "~icons/lucide/arrow-down";
+import ArrowUp from "~icons/lucide/arrow-up";
+import ScanSearch from "~icons/lucide/scan-search";
+import X from "~icons/lucide/x";
+import Duration from "./Duration.astro";
+import Quote from "./Quote.astro";
+import { companyOf, notesFor, rolesAt, spanStyle, spans } from "@/lib/spans";
+import { formatMonth } from "@/lib/time";
+
+interface Props {
+	selected: string;
+}
+
+const { selected } = Astro.props;
+---
+
+<aside class="inspector" id="inspector" aria-label="Details">
+	<div class="inspector-bar">
+		<span class="grip" aria-hidden="true"></span>
+		<button type="button" data-step="-1" aria-label="Newer" title="Newer"><ArrowUp aria-hidden="true" /></button>
+		<button type="button" data-step="1" aria-label="Older" title="Older"><ArrowDown aria-hidden="true" /></button>
+		<button type="button" class="focus-span" id="focus-span"><ScanSearch aria-hidden="true" />Zoom to span</button>
+		<button type="button" class="close" id="close" aria-label="Close details"><X aria-hidden="true" /></button>
+	</div>
+	<div class="inspector-body">
+		{spans.map((span) => (
+			<article class="hued" style={spanStyle(span)} data-span={span.id} hidden={span.id !== selected} aria-labelledby={`${span.id}-title`}>
+				{span.parent && (
+					<button type="button" class="parent" data-select={span.parent}>{span.company}</button>
+				)}
+				<h2 id={`${span.id}-title`} tabindex="-1">{span.title}</h2>
+				<dl>
+					<div><dt>Started</dt><dd>{formatMonth(span.start)}</dd></div>
+					<div><dt>Ended</dt><dd>{span.end ? formatMonth(span.end) : "Still running"}</dd></div>
+					<div><dt>Duration</dt><dd><Duration span={span} /></dd></div>
+				</dl>
+				{span.summary && <p class="lead">{span.summary}</p>}
+				{span.points && <ul class="points">{span.points.map((point) => <li>{point}</li>)}</ul>}
+				<h3>{span.parent ? `Roles at ${span.company}` : "Roles"}</h3>
+				<ul class="children">
+					{rolesAt(span).map((role) => (
+						<li class="hued" style={spanStyle(role)}>
+							<button type="button" data-select={role.id} aria-current={role.id === span.id ? "true" : undefined}>
+								<span>{role.title}</span>
+								<span class="mono"><Duration span={role} /></span>
+								<i style={`--ps:${companyOf(span).start};--pe:${companyOf(span).end ?? "var(--now)"}`} />
+							</button>
+						</li>
+					))}
+				</ul>
+				{!span.parent && notesFor(span).map((quote) => (
+					<>
+						<h3>Note from a manager</h3>
+						<Quote quote={quote} />
+					</>
+				))}
+			</article>
+		))}
+	</div>
+</aside>

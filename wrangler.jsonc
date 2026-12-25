@@ -1,0 +1,13 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "jacob-drury",
+	"compatibility_date": "2026-12-01",
+	// The test address. At launch, turn this off and add:
+	// "routes": [{ "pattern": "jacobdrury.com", "custom_domain": true }]
+	"workers_dev": true,
+	"preview_urls": true,
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "drop-trailing-slash"
+	}
+}

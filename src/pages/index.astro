@@ -1,29 +1,57 @@
 ---
-import { concepts } from "@/data/concepts";
+import "@/styles/global.css";
+import Check from "~icons/lucide/check";
+import Copy from "~icons/lucide/copy";
+import Inspector from "@/components/Inspector.astro";
+import Library from "@/components/Library.astro";
+import Timeline from "@/components/Timeline.astro";
+import { domain, now, spans } from "@/lib/spans";
+import {
+	education,
+	email,
+	employer,
+	jobTitle,
+	links,
+	name,
+} from "@/data/profile";
 import Layout from "@/layouts/Layout.astro";
 
-const looks = [
-	"bg-pink text-pine font-climb [&_h2]:font-black [&_h2]:[font-stretch:150%]",
-	"bg-butter text-coal font-desk [&_h2]:font-bold",
-	"bg-lagoon text-lagoon-deep font-planets [&_h2]:font-bold",
-];
+const selected =
+	spans.find(({ parent, end }) => parent && !end)?.id ?? spans[0].id;
 ---
 
-<Layout
-	title="Three concepts"
-	themeColor="#f9bfd6"
-	fonts={["--font-anybody", "--font-atkinson-hyperlegible-next", "--font-josefin-sans"]}
-	switcher={false}
->
-	<h1 class="sr-only">Three portfolio concepts</h1>
-	<main id="main" class="grid min-h-svh lg:grid-cols-3">
-		{
-			concepts.map(({ href, name, text }, i) => (
-				<a href={href} class:list={["flex flex-col justify-end gap-4 p-8 hover:underline focus-visible:-outline-offset-8 lg:p-12", looks[i]]}>
-					<h2 class="text-6xl leading-none">{name}</h2>
-					<p class="max-w-sm text-xl">{text}</p>
-				</a>
-			))
-		}
+<Layout>
+	<main id="app" class="app" data-inspector="auto" style={`--now:${now};--d0:${domain.start};--d1:${domain.end}`}>
+		<header class="topbar">
+			<div class="who">
+				<h1>{name}</h1>
+				<p>{jobTitle} at {employer}</p>
+			</div>
+			<p class="education">
+				<span>{education.degree}, {education.year}</span>
+				<span>{education.school}</span>
+			</p>
+			<address>
+				<span class="email">
+					<a href={email.href}>{email.label}</a>
+					<button type="button" id="copy" data-email={email.label} aria-label="Copy email address" title="Copy email address">
+						<Copy aria-hidden="true" /><Check aria-hidden="true" />
+					</button>
+				</span>
+				{links.map(({ label, href }) => <a class="profile" href={href}>{label}</a>)}
+			</address>
+			<span class="sr-only" role="status" id="status"></span>
+		</header>
+		<div class="workspace">
+			<div class="main">
+				<Timeline selected={selected} />
+				<Library />
+			</div>
+			<Inspector selected={selected} />
+		</div>
 	</main>
 </Layout>
+
+<script>
+	import "@/scripts/trace";
+</script>

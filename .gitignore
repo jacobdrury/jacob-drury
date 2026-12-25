@@ -19,6 +19,9 @@ npm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# Local Cloudflare folder
+.wrangler/
+
 # moon
 .moon/cache
 .moon/docker

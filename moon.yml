@@ -34,6 +34,12 @@ tasks:
     deps: ["build"]
     preset: "server"
 
+  preview-cloudflare:
+    command: "wrangler dev"
+    description: "Serve the built site with Cloudflare's headers"
+    deps: ["build"]
+    preset: "server"
+
   check:
     command: "biome check ."
     description: "Lint and check formatting"
@@ -49,3 +55,18 @@ tasks:
     options:
       cache: false
       runInCI: false
+
+  # CI runs these two with CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN set.
+  deploy:
+    command: "wrangler deploy"
+    description: "Deploy the site to Cloudflare"
+    deps: ["build"]
+    options:
+      cache: false
+
+  deploy-preview:
+    command: "wrangler versions upload"
+    description: "Upload a preview. Pass -- --preview-alias NAME for a stable link"
+    deps: ["build"]
+    options:
+      cache: false

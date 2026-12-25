@@ -1,4 +1,4 @@
-// Everything the site says about Jacob. All three concepts read from here.
+// Everything the site says about Jacob. The page reads from here.
 export const name = "Jacob Drury";
 export const jobTitle = "Principal Software Engineer";
 export const employer = "Pulsar Informatics";
@@ -20,7 +20,17 @@ export interface Role {
 	start: string;
 	summary: string;
 	points?: string[];
+	/** A job held while studying, not a step in the engineering career. */
+	college?: boolean;
 }
+
+// Placeholder copy until Jacob says what he can share about Pulsar.
+const lorem = [
+	"Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.",
+	"Ut enim ad minim veniam, quis nostrud exercitation ullamco.",
+	"Duis aute irure dolor in reprehenderit in voluptate velit.",
+	"Excepteur sint occaecat cupidatat non proident sunt in culpa.",
+];
 
 /** Oldest first. */
 export const roles: Role[] = [
@@ -28,39 +38,51 @@ export const roles: Role[] = [
 		title: "Customer Support Team Lead",
 		company: "ASAP",
 		start: "Jun 2020",
-		summary: "Ran a team of 12 support agents and planned their daily work.",
+		summary: "My college job. I managed a team of 12 support agents.",
+		points: [
+			"Planned the team's daily tasks so customer requests got finished on time.",
+			"Set up systems that improved the team's productivity and customer satisfaction.",
+		],
+		college: true,
 	},
 	{
 		title: "Technical Support Engineer",
 		company: "ASAP",
 		start: "Mar 2021",
 		summary:
-			"Wrote Slack bots in C# to automate work that other departments did by hand.",
+			"Part of my college job. I wrote Slack bots in C# to automate work that other departments did by hand.",
 		points: [
 			"Worked with each department to decide what its bot should do.",
+			"Connected the bots to the company's existing systems.",
 			"Reproduced bugs and reported them to the engineering team.",
 		],
+		college: true,
 	},
 	{
 		title: "Software Engineer I",
 		company: "ASAP",
 		start: "Jun 2022",
 		summary:
-			"Led the design and build of a system that handles pending orders without a person stepping in.",
+			"Led the design and build of a system that handles pending orders automatically.",
 		points: [
-			"Built it on Node.js, AWS Lambda and Firebase Realtime Database.",
-			"Worked with product and design to rebrand the dashboard used by restaurants and staff.",
+			"Cut staffing costs by $20k a month and improved the customer's experience.",
+			"Built the system with Node.js, AWS Lambda and Firebase Realtime Database.",
+			"Worked with product and design to rebrand the whole dashboard that restaurants and employees use.",
 		],
 	},
 	{
 		title: "Software Engineer II",
 		company: "Netchex",
 		start: "Jan 2023",
-		summary: "Moved a .NET Framework codebase to a .NET 7 microservice.",
+		summary:
+			"Led the move from .NET Framework to a .NET 7 microservice that is faster and easier to scale.",
 		points: [
-			"Raised automated test coverage by 50% in the task management product.",
-			"Automated how new hires' equal employment data is collected and imported.",
-			"Put the microservices and front ends in Docker for local development.",
+			"Built a global payroll setting that lets companies require pre-notes for direct deposit accounts. It won a client worth $500,000 a year.",
+			"Raised automated test coverage by 50% in the task management product, with endpoint tests and unit tests for complex business logic.",
+			"Designed and built an onboarding task that collects and imports Equal Employment Opportunity data, which cut work for HR admins.",
+			"Put the microservices and UI projects in Docker to make local development and deployment easier.",
+			"Mapped and documented which domains the team is responsible for.",
+			"Worked with product and service teams to fix problems that clients reported.",
 		],
 	},
 	{
@@ -73,19 +95,22 @@ export const roles: Role[] = [
 		title: "Senior Software Engineer",
 		company: employer,
 		start: "May 2024",
-		summary: "Promoted seven months after joining.",
+		summary: "Promoted six months after joining.",
+		points: lorem.slice(2),
 	},
 	{
 		title: "Technical Lead",
 		company: employer,
 		start: "Dec 2025",
 		summary: "Added the technical lead role to senior engineering work.",
+		points: lorem.slice(0, 2),
 	},
 	{
 		title: jobTitle,
 		company: employer,
 		start: "Aug 2026",
 		summary: "My current role.",
+		points: lorem,
 	},
 ];
 
@@ -115,30 +140,6 @@ export const projects: Work[] = [
 		name: "Dotfiles",
 		text: "One chezmoi repo that sets up my Macs and my Arch Linux desktop.",
 		href: "https://github.com/jacobdrury/dotfiles",
-	},
-];
-
-/** Pull requests merged into other people's projects. */
-export const patches: Work[] = [
-	{
-		name: "Restate Go SDK",
-		text: "Fixed header serialization so handler calls and sends are deterministic.",
-		href: "https://github.com/restatedev/sdk-go/pull/168",
-	},
-	{
-		name: "Restate Go SDK",
-		text: "Fixed JSON schema generation for optional protobuf enums.",
-		href: "https://github.com/restatedev/sdk-go/pull/169",
-	},
-	{
-		name: "proto",
-		text: "Added the Restate plugins to the registry.",
-		href: "https://github.com/moonrepo/proto/pull/951",
-	},
-	{
-		name: "wsl, the Go whitespace linter",
-		text: "Added support for cuddling assignments across a whole block.",
-		href: "https://github.com/bombsimon/wsl/pull/163",
 	},
 ];
 

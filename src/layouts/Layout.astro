@@ -1,24 +1,5 @@
 ---
-import "@/styles/global.css";
-import { type CssVariable, Font } from "astro:assets";
-import ConceptSwitcher from "@/components/ConceptSwitcher.astro";
 import { employer, jobTitle, name } from "@/data/profile";
-
-interface Props {
-	title: string;
-	themeColor: string;
-	fonts: CssVariable[];
-	class?: string;
-	switcher?: boolean;
-}
-
-const {
-	title,
-	themeColor,
-	fonts,
-	class: className,
-	switcher = true,
-} = Astro.props;
 ---
 
 <!doctype html>
@@ -26,19 +7,15 @@ const {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{`${title} | ${name}`}</title>
+		<title>{`${name}, ${jobTitle}`}</title>
 		<meta name="description" content={`${name} is a ${jobTitle.toLowerCase()} at ${employer}.`} />
-		<meta name="theme-color" content={themeColor} />
-		<!-- Remove once a design is chosen. -->
+		<meta name="color-scheme" content="dark" />
+		<meta name="theme-color" content="#161924" />
+		<!-- Remove when the site goes live. -->
 		<meta name="robots" content="noindex" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		{fonts.map((font) => <Font cssVariable={font} preload />)}
 	</head>
-	<body class={className}>
-		<a href="#main" class="sr-only bg-white px-5 py-3 text-black focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60">
-			Skip to content
-		</a>
+	<body>
 		<slot />
-		{switcher && <ConceptSwitcher />}
 	</body>
 </html>
