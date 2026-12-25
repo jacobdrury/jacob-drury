@@ -1,0 +1,32 @@
+{
+	"name": "jacob-drury",
+	"private": true,
+	"type": "module",
+	"version": "0.0.1",
+	"engines": {
+		"node": "24.24.0"
+	},
+	"allowScripts": {
+		"esbuild": true,
+		"sharp": true
+	},
+	"dependencies": {
+		"@astrojs/check": "0.9.12",
+		"@fontsource-variable/albert-sans": "5.3.1",
+		"@fontsource-variable/anybody": "5.3.1",
+		"@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+		"@fontsource-variable/hanken-grotesk": "5.3.1",
+		"@fontsource-variable/josefin-sans": "5.3.1",
+		"@tailwindcss/vite": "4.3.5",
+		"astro": "7.5.3",
+		"tailwindcss": "4.3.5",
+		"typescript": "6.0.3"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.12",
+		"@iconify-json/lucide": "1.2.169",
+		"@moonrepo/cli": "2.6.10",
+		"unplugin-icons": "24.0.1"
+	},
+	"packageManager": "npm@12.2.3"
+}

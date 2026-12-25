@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme inline {
+	--font-climb: var(--font-anybody);
+	--font-climb-body: var(--font-hanken-grotesk);
+	--font-desk: var(--font-atkinson-hyperlegible-next);
+	--font-planets: var(--font-josefin-sans);
+	--font-planets-body: var(--font-albert-sans);
+}
+
+@theme {
+	--color-pink: #f9bfd6;
+	--color-pine: #06402b;
+
+	--color-butter: #ffd43b;
+	--color-butter-deep: #f2bd0c;
+	--color-coal: #20180a;
+	--color-cobalt: #1746d1;
+
+	--color-lagoon: #7fd6d0;
+	--color-lagoon-deep: #0b3c46;
+	--color-sand: #f6d98b;
+	--color-jungle: #0f3b2c;
+	--color-lantern: #fbe3b5;
+	--color-meadow: #d7eca0;
+	--color-moss: #173f2a;
+	--color-snow: #f4f8ff;
+	--color-ice: #1d2e63;
+	--color-dusk: #1b1236;
+	--color-ember: #ffd3b0;
+}
+
+@layer base {
+	body {
+		@apply text-lg antialiased;
+	}
+
+	h1,
+	h2,
+	h3 {
+		@apply text-balance;
+	}
+
+	p,
+	li {
+		@apply text-pretty;
+	}
+
+	:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 3px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+}
+
+@utility link {
+	@apply underline decoration-2 underline-offset-4 hover:decoration-4;
+}

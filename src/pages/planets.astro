@@ -1,0 +1,222 @@
+---
+import Planet from "@/components/Planet.astro";
+import WorkList from "@/components/WorkList.astro";
+import {
+	education,
+	email,
+	employer,
+	jobTitle,
+	links,
+	name,
+	patches,
+	projects,
+	quotes,
+	roles,
+} from "@/data/profile";
+import Layout from "@/layouts/Layout.astro";
+import { forest, ridge } from "@/lib/scenery";
+
+const menu = [
+	{ label: "Work", href: "#yavin" },
+	{ label: "Projects", href: "#naboo" },
+	{ label: "Open source", href: "#hoth" },
+	{ label: "Contact", href: "#endor" },
+];
+
+const palms = [
+	{ x: 1290, y: 800, scale: 1.25 },
+	{ x: 1430, y: 830, scale: 0.95 },
+	{ x: 120, y: 850, scale: 0.8 },
+];
+const temples = [
+	{ x: 1010, y: 700, scale: 1 },
+	{ x: 1330, y: 720, scale: 0.7 },
+];
+---
+
+<Layout
+	title="Planets"
+	themeColor="#7fd6d0"
+	fonts={["--font-josefin-sans", "--font-albert-sans"]}
+	class="bg-lagoon font-planets-body"
+>
+	<header class="absolute inset-x-0 top-0 z-10 text-lagoon-deep">
+		<nav aria-label="Main" class="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-1 px-6 py-6 font-bold lg:px-10">
+			{menu.map(({ label, href }) => <a href={href} class="hover:underline">{label}</a>)}
+		</nav>
+	</header>
+
+	<main id="main">
+		<Planet
+			id="scarif"
+			lead
+			title={name}
+			caption={`${jobTitle} at ${employer}. My home servers are named after planets, and this is a tour of them.`}
+			sky="#7fd6d0"
+			skyText="text-lagoon-deep"
+			ground="bg-sand text-lagoon-deep"
+			layers={[
+				{ d: ridge({ seed: 11, y: 600, swing: 45, step: 190 }), fill: "#4fb3b5" },
+				{ d: "M0 655H1600V900H0Z", fill: "#1f8c9c" },
+				{ d: ridge({ seed: 5, y: 800, swing: 22, step: 420 }), fill: "#f6d98b" },
+			]}
+		>
+			<circle slot="sky" cx="1130" cy="400" r="215" fill="#ffeeb5" />
+			<g slot="middle" stroke="#7fd6d0" stroke-width="6" stroke-linecap="round">
+				<path d="M960 685h330M1010 712h210M1075 739h95M250 700h130M430 735h90" />
+			</g>
+			<g slot="front">
+				{
+					palms.map(({ x, y, scale }) => (
+						<g transform={`translate(${x} ${y}) scale(${scale})`} fill="#0b3c46">
+							<path d="M-12 30C-6-90 8-190 44-282l14 5C32-190 20-90 18 30Z" />
+							<path d="M50-280c-40-62-118-66-160-14 58-22 108-16 160 14ZM50-280c-66-18-132 18-146 84 42-48 88-72 146-84ZM50-280c-34 26-52 74-36 128 4-52 16-88 36-128ZM50-280c10-68 76-104 138-78-58 6-98 32-138 78ZM50-280c60-36 134-12 156 50-48-34-96-48-156-50ZM50-280c50 10 90 62 84 122-20-52-46-86-84-122Z" />
+						</g>
+					))
+				}
+			</g>
+
+			<div class="grid gap-10 md:grid-cols-2">
+				<p class="max-w-xl text-2xl leading-snug">
+					I write backend software, mostly in Go and on AWS. I started out leading a customer support team in 2020 and moved into engineering by automating the work around me.
+				</p>
+				<p class="max-w-md md:justify-self-end">
+					This first stop is Scarif, the file server that stores everything for the rest of the lab. Below it are the machines that do the work, and two that are still on the way.
+				</p>
+			</div>
+		</Planet>
+
+		<Planet
+			id="yavin"
+			title="Work"
+			caption="Yavin is a Mac Mini that runs the cluster's control plane. The day job goes here."
+			sky="#f2a154"
+			skyText="text-jungle"
+			ground="bg-jungle text-lantern"
+			layers={[
+				{ d: ridge({ seed: 42, y: 640, swing: 40, step: 130 }), fill: "#5b8a4c" },
+				{ d: ridge({ seed: 77, y: 730, swing: 32, step: 100 }), fill: "#2b6643" },
+				{ d: ridge({ seed: 19, y: 830, swing: 26, step: 75 }), fill: "#0f3b2c" },
+			]}
+		>
+			<g slot="sky">
+				<clipPath id="giant"><circle cx="1190" cy="330" r="250" /></clipPath>
+				<g clip-path="url(#giant)">
+					<path d="M900 60h600v560H900z" fill="#cf4a2c" />
+					<path d="M900 190q290 50 600-10v48q-300 60-600 10ZM900 330q290 60 600 0v78q-300 60-600 0ZM900 490q290 50 600 0v30q-300 50-600 0Z" fill="#e2703e" />
+				</g>
+			</g>
+			<g slot="middle" fill="#f0c27a">
+				{
+					temples.map(({ x, y, scale }) => (
+						<g transform={`translate(${x} ${y}) scale(${scale})`}>
+							<path d="M-190 110l24-80h332l24 80ZM-142 24l22-70h240l22 70ZM-96-52l18-58H78l18 58Z" />
+							<path d="M-24 110V30h48v80ZM-18 24v-46h36v46ZM-14-52v-36h28v36Z" fill="#2b6643" />
+						</g>
+					))
+				}
+			</g>
+
+			<ol class="divide-y-2 divide-lantern/25">
+				{
+					[...roles].reverse().map(({ title, company, start, summary, points }) => (
+						<li class="grid gap-x-10 gap-y-2 py-7 md:grid-cols-[8rem_1fr_1.4fr]">
+							<p>{start}</p>
+							<div>
+								<h3 class="font-planets text-2xl leading-tight font-bold">{title}</h3>
+								<p>{company}</p>
+							</div>
+							<div>
+								<p>{summary}</p>
+								{points && (
+									<ul class="mt-2 list-disc space-y-1 pl-5">
+										{points.map((point) => <li>{point}</li>)}
+									</ul>
+								)}
+							</div>
+						</li>
+					))
+				}
+			</ol>
+			<p class="mt-8">{education.degree}, {education.school}, {education.year}</p>
+		</Planet>
+
+		<Planet
+			id="naboo"
+			title="Projects"
+			caption="Naboo is a virtual machine with room to spare, so it takes the things I build for myself."
+			sky="#bfe5f6"
+			skyText="text-moss"
+			ground="bg-meadow text-moss"
+			layers={[
+				{ d: ridge({ seed: 8, y: 590, swing: 70, step: 270 }), fill: "#86b9a4" },
+				{ d: ridge({ seed: 31, y: 700, swing: 45, step: 330 }), fill: "#5fa35a" },
+				{ d: ridge({ seed: 64, y: 820, swing: 28, step: 400 }), fill: "#d7eca0" },
+			]}
+		>
+			<circle slot="sky" cx="1300" cy="240" r="95" fill="#fff6c9" />
+			<g slot="middle">
+				<g transform="translate(1080 690)" fill="#f7e9c8">
+					<path d="M-210 90V-20h420V90ZM-60-20v-70H60v70ZM-190-20v-34h70v34ZM120-20v-34h70v34Z" />
+					<path d="M-74-90a74 80 0 0 1 148 0ZM-198-54a43 46 0 0 1 86 0ZM112-54a43 46 0 0 1 86 0Z" fill="#3f9a86" />
+					<path d="M-4-215h8v50h-8Z" fill="#3f9a86" />
+					<path d="M-170 90V34a18 18 0 0 1 36 0v56ZM-100 90V34a18 18 0 0 1 36 0v56ZM-24 90V26a24 24 0 0 1 48 0v64ZM64 90V34a18 18 0 0 1 36 0v56ZM134 90V34a18 18 0 0 1 36 0v56Z" fill="#5fa35a" />
+				</g>
+			</g>
+
+			<WorkList items={projects} />
+		</Planet>
+
+		<Planet
+			id="hoth"
+			title="Open source"
+			caption="Hoth isn't plugged in yet. Until it is, it holds the fixes I've sent to other people's projects."
+			sky="#c3cff2"
+			skyText="text-ice"
+			ground="bg-snow text-ice"
+			layers={[
+				{ d: ridge({ seed: 23, y: 560, swing: 130, step: 120, jagged: true }), fill: "#93a8e0" },
+				{ d: ridge({ seed: 90, y: 700, swing: 90, step: 150, jagged: true }), fill: "#6a83cb" },
+				{ d: ridge({ seed: 3, y: 820, swing: 24, step: 360 }), fill: "#f4f8ff" },
+			]}
+		>
+			<g slot="sky" fill="#f4f8ff">
+				<circle cx="1210" cy="230" r="70" />
+				<circle cx="1390" cy="150" r="32" />
+			</g>
+
+			<WorkList items={patches} />
+		</Planet>
+
+		<Planet
+			id="endor"
+			title="Contact"
+			caption="Endor is the last machine to come. The tour ends here."
+			sky="#5a3a78"
+			skyText="text-ember"
+			ground="bg-dusk text-ember"
+			layers={[
+				{ d: forest({ seed: 7, y: 760, tall: 420, gap: 90 }), fill: "#472d68" },
+				{ d: forest({ seed: 29, y: 840, tall: 390, gap: 125 }), fill: "#301f50" },
+				{ d: ridge({ seed: 12, y: 840, swing: 16, step: 260 }), fill: "#1b1236" },
+			]}
+		>
+			<circle slot="sky" cx="1180" cy="300" r="170" fill="#ffb98a" />
+
+			<a href={email.href} class="link font-planets text-[clamp(1.4rem,5vw,4.5rem)] leading-tight font-bold">{email.label}</a>
+			<p class="mt-6 flex gap-6 text-xl">
+				{links.map(({ label, href }) => <a href={href} class="link">{label}</a>)}
+			</p>
+			<div class="mt-20 grid gap-12 md:grid-cols-2">
+				{
+					quotes.map((quote) => (
+						<figure class="max-w-lg">
+							<blockquote class="text-2xl leading-snug">"{quote.text}"</blockquote>
+							<figcaption class="mt-3">{quote.name}, who {quote.relation}</figcaption>
+						</figure>
+					))
+				}
+			</div>
+		</Planet>
+	</main>
+</Layout>

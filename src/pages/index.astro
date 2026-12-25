@@ -1,0 +1,29 @@
+---
+import { concepts } from "@/data/concepts";
+import Layout from "@/layouts/Layout.astro";
+
+const looks = [
+	"bg-pink text-pine font-climb [&_h2]:font-black [&_h2]:[font-stretch:150%]",
+	"bg-butter text-coal font-desk [&_h2]:font-bold",
+	"bg-lagoon text-lagoon-deep font-planets [&_h2]:font-bold",
+];
+---
+
+<Layout
+	title="Three concepts"
+	themeColor="#f9bfd6"
+	fonts={["--font-anybody", "--font-atkinson-hyperlegible-next", "--font-josefin-sans"]}
+	switcher={false}
+>
+	<h1 class="sr-only">Three portfolio concepts</h1>
+	<main id="main" class="grid min-h-svh lg:grid-cols-3">
+		{
+			concepts.map(({ href, name, text }, i) => (
+				<a href={href} class:list={["flex flex-col justify-end gap-4 p-8 hover:underline focus-visible:-outline-offset-8 lg:p-12", looks[i]]}>
+					<h2 class="text-6xl leading-none">{name}</h2>
+					<p class="max-w-sm text-xl">{text}</p>
+				</a>
+			))
+		}
+	</main>
+</Layout>

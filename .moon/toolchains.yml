@@ -1,0 +1,8 @@
+# https://moonrepo.dev/docs/config/toolchain
+# Versions are inherited from the root .prototools file.
+javascript:
+  packageManager: "npm"
+
+node: {}
+
+npm: {}

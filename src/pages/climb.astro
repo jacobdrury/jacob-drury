@@ -1,0 +1,164 @@
+---
+import Plus from "~icons/lucide/plus";
+import {
+	education,
+	email,
+	links,
+	name,
+	patches,
+	projects,
+	quotes,
+	roles,
+} from "@/data/profile";
+import Layout from "@/layouts/Layout.astro";
+
+const last = roles.length - 1;
+const lists = [
+	{ title: "Built at home", items: projects },
+	{ title: "Merged elsewhere", items: patches },
+];
+---
+
+<Layout
+	title="Climb"
+	themeColor="#f9bfd6"
+	fonts={["--font-anybody", "--font-hanken-grotesk"]}
+	class="bg-pink font-climb-body text-pine"
+>
+	<main id="main">
+		<div class="flex min-h-svh flex-col px-5 pb-16 lg:px-10 lg:pb-8">
+			<header class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-6">
+				<h1 class="font-climb text-3xl font-extrabold">{name}</h1>
+				<p class="order-last w-full lg:order-none lg:w-auto">Eight titles in six years. Open one to see the work.</p>
+				<nav aria-label="Contact" class="flex gap-5">
+					<a href={email.href} class="link">Email</a>
+					{links.map(({ label, href }) => <a href={href} class="link">{label}</a>)}
+				</nav>
+			</header>
+
+			<ol class="mt-auto">
+				{
+					roles.map(({ title, company, start, summary, points }, i) => (
+						<li style={`--step:${i / last}`}>
+							<details name="role" class="group">
+								<summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 [&::-webkit-details-marker]:hidden">
+									<span class:list={["title", { peak: i === last }]}>{title}</span>
+									<span class="flex shrink-0 items-center gap-2 text-base whitespace-nowrap">
+										{start}
+										<Plus class="size-4 transition-transform group-open:rotate-45" aria-hidden="true" />
+									</span>
+								</summary>
+								<div class="grid gap-x-10 gap-y-2 pt-2 pb-6 lg:grid-cols-[12rem_1fr]">
+									<p class="font-bold">{company}</p>
+									<div class="max-w-2xl">
+										<p class="text-xl">{summary}</p>
+										{points && (
+											<ul class="mt-3 list-disc space-y-1 pl-5">
+												{points.map((point) => <li>{point}</li>)}
+											</ul>
+										)}
+									</div>
+								</div>
+							</details>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+
+		<div class="bg-pine px-5 py-20 text-pink lg:px-10 lg:py-28">
+			{
+				lists.map(({ title, items }) => (
+					<section class="mb-20 grid gap-8 lg:mb-28 lg:grid-cols-[1fr_2fr]">
+						<h2 class="font-climb text-3xl font-extrabold">{title}</h2>
+						<ul class="space-y-8">
+							{items.map((item) => (
+								<li>
+									<a href={item.href} class="group block">
+										<h3 class="project">{item.name}</h3>
+										<p class="mt-1 max-w-xl text-xl">{item.text}</p>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
+			<section class="grid gap-8 lg:grid-cols-[1fr_2fr]">
+				<h2 class="font-climb text-3xl font-extrabold">Said by managers</h2>
+				<div class="space-y-10">
+					{
+						quotes.map((quote) => (
+							<figure class="max-w-3xl">
+								<blockquote class="text-3xl leading-snug">"{quote.text}"</blockquote>
+								<figcaption class="mt-3">{quote.name}, who {quote.relation}</figcaption>
+							</figure>
+						))
+					}
+				</div>
+			</section>
+		</div>
+
+		<footer class="px-5 pt-20 pb-24 lg:px-10">
+			<a href={email.href} class="font-climb text-[clamp(1.35rem,5.2vw,5.5rem)] leading-none font-black hover:underline">{email.label}</a>
+			<p class="mt-8">{education.degree}, {education.school}, {education.year}</p>
+		</footer>
+	</main>
+</Layout>
+
+<style>
+	/* --step runs from 0 (first job) to 1 (current job). Size, width and weight follow it. */
+	.title {
+		font-family: var(--font-anybody);
+		font-size: calc(1.05rem + pow(var(--step), 1.6) * (0.9rem + 3.6vw));
+		font-stretch: calc(50% + var(--step) * 100%);
+		font-weight: calc(400 + var(--step) * 500);
+		line-height: 1.15;
+	}
+
+	.peak {
+		max-width: min-content;
+		font-size: min(11.2vw, 25svh);
+		line-height: 0.84;
+		letter-spacing: -0.03em;
+		padding-top: 0.1em;
+	}
+
+	summary:hover .title {
+		text-decoration: underline;
+		text-decoration-thickness: 0.06em;
+		text-underline-offset: 0.12em;
+	}
+
+	.project {
+		font-family: var(--font-anybody);
+		font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+		font-stretch: 60%;
+		font-weight: 800;
+		line-height: 1.05;
+		transition: font-stretch 0.35s ease-out;
+	}
+
+	a:is(:hover, :focus-visible) .project {
+		font-stretch: 110%;
+	}
+
+	@keyframes widen {
+		from {
+			font-stretch: 50%;
+			font-weight: 400;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.title {
+			animation: widen 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project {
+			transition: none;
+		}
+	}
+</style>
