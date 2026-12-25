@@ -2,6 +2,8 @@
 import "@/styles/global.css";
 import Check from "~icons/lucide/check";
 import Copy from "~icons/lucide/copy";
+import GitHub from "~icons/lucide/github";
+import LinkedIn from "~icons/lucide/linkedin";
 import Inspector from "@/components/Inspector.astro";
 import Library from "@/components/Library.astro";
 import Timeline from "@/components/Timeline.astro";
@@ -18,6 +20,7 @@ import Layout from "@/layouts/Layout.astro";
 
 const selected =
 	spans.find(({ parent, end }) => parent && !end)?.id ?? spans[0].id;
+const icons: Record<string, typeof GitHub> = { GitHub, LinkedIn };
 ---
 
 <Layout>
@@ -38,7 +41,14 @@ const selected =
 						<Copy aria-hidden="true" /><Check aria-hidden="true" />
 					</button>
 				</span>
-				{links.map(({ label, href }) => <a class="profile" href={href}>{label}</a>)}
+				{links.map(({ label, href }) => {
+					const Icon = icons[label];
+					return (
+						<a class="profile" href={href}>
+							{Icon && <Icon aria-hidden="true" />}{label}
+						</a>
+					);
+				})}
 			</address>
 			<span class="sr-only" role="status" id="status"></span>
 		</header>
