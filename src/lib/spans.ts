@@ -1,4 +1,4 @@
-import { quotes, roles } from "@/data/profile";
+import { roles } from "@/data/profile";
 import { currentMonth, formatDuration, formatMonth, parseMonth } from "./time";
 
 export interface Span {
@@ -69,9 +69,6 @@ export const companyOf = (span: Span) =>
 
 export const rolesAt = (span: Span) =>
 	spans.filter(({ parent }) => parent === companyOf(span).id);
-
-export const notesFor = ({ company }: Span) =>
-	quotes.filter(({ relation }) => relation.includes(company));
 
 export const spanStyle = ({ start, end, hue }: Span) =>
 	`--s:${start};--e:${end ?? "var(--now)"};--h:${hue}`;

@@ -712,30 +712,6 @@ inspector
 		bar.addEventListener("pointercancel", stop, { signal: drag.signal });
 	});
 
-// Tabs
-
-const tabs = [...app.querySelectorAll<HTMLElement>('[role="tab"]')];
-
-function openTab(tab: HTMLElement) {
-	for (const other of tabs) {
-		const active = other === tab;
-		other.ariaSelected = String(active);
-		other.tabIndex = active ? 0 : -1;
-		byId(other.getAttribute("aria-controls") ?? "").hidden = !active;
-	}
-}
-
-for (const [i, tab] of tabs.entries()) {
-	tab.addEventListener("click", () => openTab(tab));
-	tab.addEventListener("keydown", ({ key }) => {
-		const by = { ArrowLeft: -1, ArrowRight: 1 }[key];
-		if (!by) return;
-		const next = tabs[(i + by + tabs.length) % tabs.length];
-		openTab(next);
-		next.focus();
-	});
-}
-
 // Email
 
 const copy = byId<HTMLButtonElement>("copy");

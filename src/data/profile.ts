@@ -134,43 +134,41 @@ export const roles: Role[] = [
 export interface Work {
 	name: string;
 	text: string;
+	points: string[];
+	stack: string[];
 	href: string;
 }
 
 export const projects: Work[] = [
 	{
-		name: "Homelab",
-		text: "A Kubernetes cluster at home, running Talos Linux. Argo CD deploys everything from Git.",
-		href: "https://github.com/jacobdrury/homelab",
-	},
-	{
 		name: "Review Desk",
-		text: "A desktop app for code review, written in Rust. It keeps pull requests on disk so the inbox opens without waiting on GitHub.",
+		text: "A desktop app for reviewing GitHub pull requests.",
+		points: [
+			"Keeps pull requests on disk and syncs in the background, so the inbox opens without waiting on GitHub.",
+			"Has a command palette and keyboard shortcuts for moving through a review.",
+		],
+		stack: ["Rust", "GPUI", "SQLite"],
 		href: "https://github.com/jacobdrury/reviewdesk",
 	},
 	{
-		name: "Grove",
-		text: "A Go command line tool that gives every Git branch its own worktree and runs your setup hooks.",
-		href: "https://github.com/jacobdrury/grove",
+		name: "Homelab",
+		text: "A Kubernetes cluster at home that runs my media, Home Assistant and DNS.",
+		points: [
+			"Argo CD deploys every app from Git.",
+			"Terraform manages the network, DNS and remote access.",
+		],
+		stack: ["Kubernetes", "Talos\u00a0Linux", "Argo\u00a0CD", "Terraform"],
+		href: "https://github.com/jacobdrury/homelab",
 	},
 	{
 		name: "Dotfiles",
-		text: "One chezmoi repo that sets up my Macs and my Arch Linux desktop.",
+		text: "One repo that sets up my Macs and my Arch Linux desktop.",
+		points: [
+			"Installs packages, apps and system settings on a new machine.",
+			"Uses templates to give each machine its own settings.",
+		],
+		stack: ["chezmoi", "Shell", "Lua"],
 		href: "https://github.com/jacobdrury/dotfiles",
-	},
-];
-
-/** Word for word from LinkedIn recommendations. */
-export const quotes = [
-	{
-		text: "He is a fast analyst. His mental compiler is rarely wrong.",
-		name: "Austin Jones",
-		relation: "managed Jacob, then worked beside him as an engineer",
-	},
-	{
-		text: "Jacob takes ownership of tasks, completing them with precision and diligence, even in high-pressure situations.",
-		name: "Lelanya Zaunbrecher",
-		relation: "managed Jacob on the ASAP support team",
 	},
 ];
 

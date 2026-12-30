@@ -4,8 +4,7 @@ import ArrowUp from "~icons/lucide/arrow-up";
 import ScanSearch from "~icons/lucide/scan-search";
 import X from "~icons/lucide/x";
 import Duration from "./Duration.astro";
-import Quote from "./Quote.astro";
-import { companyOf, notesFor, rolesAt, spanStyle, spans } from "@/lib/spans";
+import { companyOf, rolesAt, spanStyle, spans } from "@/lib/spans";
 import { formatMonth } from "@/lib/time";
 
 interface Props {
@@ -49,12 +48,6 @@ const { selected } = Astro.props;
 						</li>
 					))}
 				</ul>
-				{!span.parent && notesFor(span).map((quote) => (
-					<>
-						<h3>Note from a manager</h3>
-						<Quote quote={quote} />
-					</>
-				))}
 			</article>
 		))}
 	</div>

@@ -1,0 +1,21 @@
+---
+import GitHub from "~icons/lucide/github";
+import { projects } from "@/data/profile";
+
+const path = (href: string) => new URL(href).pathname.slice(1);
+---
+
+<section class="projects" aria-labelledby="projects-title">
+	<h2 id="projects-title">Projects</h2>
+	<ul class="work">
+		{projects.map(({ name, text, points, stack, href }) => (
+			<li>
+				<h3><a href={href}>{name}</a></h3>
+				<p class="work-text">{text}</p>
+				<ul class="points">{points.map((point) => <li>{point}</li>)}</ul>
+				<p class="work-stack mono">{stack.join(", ")}</p>
+				<p class="work-repo mono" aria-hidden="true"><GitHub />{path(href)}</p>
+			</li>
+		))}
+	</ul>
+</section>

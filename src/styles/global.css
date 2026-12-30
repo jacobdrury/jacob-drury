@@ -982,118 +982,91 @@ kbd {
 	}
 }
 
-/* Projects, pull requests and notes */
+/* Projects */
 
-.library {
+.projects {
+	container-type: inline-size;
 	border-top: 1px solid var(--color-line);
 	background: var(--color-canvas);
-}
 
-.tabs {
-	display: flex;
-	gap: 24px;
-	padding-inline: var(--gutter);
-	border-bottom: 1px solid var(--color-line);
-
-	button {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		height: 42px;
-		margin-bottom: -1px;
-		border-bottom: 2px solid transparent;
-		color: var(--color-soft);
-		font-weight: 500;
-		transition: color 0.15s;
-	}
-
-	@media (hover: hover) {
-		button:hover {
-			color: white;
-		}
-	}
-
-	[aria-selected="true"] {
-		border-color: var(--color-ink);
-		color: white;
-	}
-
-	.count {
-		color: var(--color-dim);
-	}
-}
-
-.panel {
-	min-height: 196px;
-}
-
-/* Both panels keep their height, so changing tabs moves nothing. */
-@media screen and (scripting: enabled) {
-	.panels {
-		display: grid;
-	}
-
-	.panel {
-		grid-area: 1 / 1;
-	}
-
-	@layer base {
-		.app .panel[hidden] {
-			display: block !important;
-			visibility: hidden;
-		}
-
-		.app .notes[hidden] {
-			display: grid !important;
-		}
+	> h2 {
+		padding: 13px var(--gutter);
+		border-bottom: 1px solid var(--color-line);
+		font-size: 16px;
+		font-weight: 650;
+		line-height: 1.4;
 	}
 }
 
 .work {
-	li + li {
-		border-top: 1px solid #252b3b;
-	}
-
-	a {
-		display: grid;
-		grid-template-columns: calc(var(--label) - var(--gutter) - 16px) minmax(
-				0,
-				1fr
-			) auto;
-		gap: 16px;
-		align-items: center;
-		min-height: 49px;
-		padding: 5px var(--gutter);
-		line-height: 1.38;
+	> li {
+		--c: var(--color-dim);
+		position: relative;
+		padding: 20px var(--gutter);
 		transition: background 0.12s;
-	}
 
-	@media (hover: hover) {
-		a:hover {
-			background: var(--color-raised);
+		@media (hover: hover) {
+			&:hover {
+				background: var(--color-raised);
+			}
 		}
 	}
 
+	> li + li {
+		border-top: 1px solid var(--color-line);
+	}
+
+	h3 {
+		font-size: 18px;
+		font-weight: 650;
+		line-height: 1.3;
+	}
+
+	/* The whole project is the link. */
+	a::after {
+		position: absolute;
+		inset: 0;
+		content: "";
+	}
+
 	a:focus-visible {
-		outline-offset: -2px;
+		outline: none;
+
+		&::after {
+			outline: 2px solid white;
+			outline-offset: -2px;
+		}
+	}
+
+	.points {
+		margin-block: 12px 18px;
+		color: #c3c9da;
 	}
 }
 
-.work-name {
-	font-weight: 620;
-	line-height: 1.3;
+.work-text {
+	margin-top: 4px;
+	line-height: 1.45;
+	text-wrap: pretty;
 }
 
-.work-text {
-	color: #c3c9da;
+.work-stack {
+	color: var(--color-soft);
 }
 
 .work-repo {
-	color: var(--color-soft);
-	white-space: nowrap;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 8px;
+
+	svg {
+		width: 14px;
+		height: 14px;
+	}
 
 	@media (hover: hover) {
-		a:hover & {
+		li:hover > & {
 			color: white;
 			text-decoration: underline;
 			text-underline-offset: 3px;
@@ -1101,52 +1074,42 @@ kbd {
 	}
 }
 
-.notes {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-
-	> div {
-		padding: 22px var(--gutter) 20px;
+@container (min-width: 600px) and (max-width: 799px) {
+	.work > li {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: auto auto auto 1fr;
+		column-gap: 32px;
 	}
 
-	> div + div {
-		border-left: 1px solid var(--color-line);
-	}
-}
-
-.quote {
-	blockquote {
-		max-width: 48ch;
-		font-size: 16px;
-		line-height: 1.5;
-		text-wrap: pretty;
+	.work .points {
+		grid-area: 1 / 2 / -1;
+		margin-block: 2px 0;
 	}
 
-	figcaption {
-		margin-top: 10px;
-		color: var(--color-soft);
-		font-size: 13px;
-	}
-
-	strong {
-		display: block;
-		color: var(--color-ink);
-		font-weight: 620;
+	.work-stack {
+		margin-top: 12px;
 	}
 }
 
-.jump {
-	margin-top: 10px;
-	padding-block: 2px;
-	color: var(--c);
-	font-size: 13px;
-	font-weight: 500;
+@container (min-width: 800px) {
+	.work {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
 
-	@media (hover: hover) {
-		&:hover {
-			text-decoration: underline;
-			text-underline-offset: 3px;
+		> li {
+			display: flex;
+			flex-direction: column;
 		}
+
+		> li + li {
+			border-top: 0;
+			border-left: 1px solid var(--color-line);
+		}
+	}
+
+	.work-stack {
+		margin-top: auto;
 	}
 }
 
@@ -1369,10 +1332,6 @@ kbd {
 	}
 }
 
-.inspector .quote blockquote {
-	font-size: 15px;
-}
-
 @media (max-width: 1429px) {
 	.hint .wide {
 		display: none;
@@ -1386,10 +1345,6 @@ kbd {
 }
 
 @media (max-width: 1199px) {
-	.work a {
-		grid-template-columns: 116px minmax(0, 1fr) auto;
-	}
-
 	.topbar {
 		flex-wrap: wrap;
 	}
@@ -1415,8 +1370,7 @@ kbd {
 		height: 44px;
 	}
 
-	.parent,
-	.jump {
+	.parent {
 		position: relative;
 
 		&::after {
@@ -1431,8 +1385,7 @@ kbd {
 	}
 
 	.email,
-	.profile,
-	.tabs button {
+	.profile {
 		height: 44px;
 	}
 
@@ -1457,7 +1410,7 @@ kbd {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.library {
+	.projects {
 		flex: 1;
 		padding-bottom: 72px;
 	}
@@ -1812,33 +1765,6 @@ kbd {
 			-webkit-line-clamp: 5;
 		}
 	}
-
-	.tabs {
-		button {
-			height: 48px;
-			font-size: 14px;
-		}
-	}
-
-	.work a {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 5px;
-		padding-block: 14px;
-	}
-
-	.work-name {
-		font-size: 16px;
-	}
-
-	.notes {
-		grid-template-columns: 1fr;
-		align-content: start;
-
-		> div + div {
-			border-top: 1px solid var(--color-line);
-			border-left: 0;
-		}
-	}
 }
 
 /* The sheet has the durations when a card is too narrow for them. */
@@ -1925,23 +1851,9 @@ kbd {
 		outline-offset: -1px;
 	}
 
-	.tabs [aria-selected="false"] {
-		forced-color-adjust: none;
-		border-color: transparent;
-		color: CanvasText;
-
-		.count {
-			color: inherit;
-		}
-	}
-
 	.window .handle::after,
 	.row[data-off] .track::after {
 		background: CanvasText;
-	}
-
-	.tabs [aria-selected="true"] {
-		border-color: Highlight;
 	}
 
 	.app .row[aria-selected="true"]::after {
@@ -1967,36 +1879,15 @@ kbd {
 /* Tailwind hides [hidden] with an important rule in this layer. */
 @media print, (scripting: none) {
 	@layer base {
-		.app .inspector article[hidden]:has(.parent),
-		.app .panel[hidden] {
+		.app .inspector article[hidden]:has(.parent) {
 			display: block !important;
 		}
-
-		.app .notes[hidden] {
-			display: grid !important;
-		}
-	}
-
-	/* These stand in for the tabs. */
-	.panel::before {
-		grid-column: 1 / -1;
-		display: block;
-		padding: 24px var(--gutter) 8px;
-		font-size: 18px;
-		font-weight: 650;
-		content: "Projects";
-	}
-
-	.notes::before {
-		content: "Notes from managers";
 	}
 
 	/* Every role is on the page, so the lists that lead to them can go. */
 	.app .inspector article:not(:has(.parent)),
 	.app .inspector-body h3,
 	.app .children,
-	.app .jump,
-	.app .tabs,
 	.app .inspector-bar,
 	.app .email button {
 		display: none;
@@ -2101,18 +1992,17 @@ kbd {
 		padding: 24px var(--gutter);
 	}
 
-	.app .notes {
-		column-gap: 32px;
+	.app .projects > h2,
+	.app .work > li {
+		border: 0;
 	}
 
-	.app .notes > div {
-		border: 0;
-		padding-block: 4px 0;
+	.app .work > li {
+		padding: 0 20px 16px 0;
 	}
 
 	.inspector-body article,
-	.work li,
-	.notes {
+	.work > li {
 		break-inside: avoid;
 	}
 }

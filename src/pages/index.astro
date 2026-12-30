@@ -5,7 +5,7 @@ import Copy from "~icons/lucide/copy";
 import GitHub from "~icons/lucide/github";
 import LinkedIn from "~icons/lucide/linkedin";
 import Inspector from "@/components/Inspector.astro";
-import Library from "@/components/Library.astro";
+import Projects from "@/components/Projects.astro";
 import Timeline from "@/components/Timeline.astro";
 import { domain, now, spans } from "@/lib/spans";
 import {
@@ -55,7 +55,7 @@ const icons: Record<string, typeof GitHub> = { GitHub, LinkedIn };
 		<div class="workspace">
 			<div class="main">
 				<Timeline selected={selected} />
-				<Library />
+				<Projects />
 			</div>
 			<Inspector selected={selected} />
 		</div>

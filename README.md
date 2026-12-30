@@ -31,7 +31,7 @@ Tasks are defined in `moon.yml`, not in `package.json`. CI runs `check`, `typech
 
 ## Changing content
 
-Jobs, projects, quotes and links are in `src/data/profile.ts`. List roles oldest first. The page shows them newest first.
+Jobs, projects and links are in `src/data/profile.ts`. List roles oldest first. The page shows them newest first.
 
 `public/share.png` is the preview image for shared links. It is a screenshot of the timeline, so replace it when a role changes.
 
