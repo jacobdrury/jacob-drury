@@ -6,13 +6,16 @@ The site is one page. It shows the career as a request trace, with each role as 
 
 ## Getting started
 
-[proto](https://moonrepo.dev/docs/proto) installs the Node, npm and moon versions pinned in `.prototools`.
+[proto](https://titon.dev/proto/docs) 0.65.3 or later installs the Node, npm and moon versions pinned in `.prototools`.
 
 ```sh
+proto trust
 proto install
 npm ci
 moon run :dev
 ```
+
+`proto trust` lets proto apply the `[env]` and `[plugins.tools]` settings in `.prototools`. moon gets the `[env]` settings only when it runs through `~/.proto/shims`, so put that directory ahead of `~/.proto/bin` on your `PATH`.
 
 The dev server runs at http://localhost:4321.
 

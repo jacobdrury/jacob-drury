@@ -1,4 +1,4 @@
-# https://moonrepo.dev/docs/config/workspace
+# https://titon.dev/moon/docs/workspace
 projects:
   sources:
     portfolio: "."
