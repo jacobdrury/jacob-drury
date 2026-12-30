@@ -22,6 +22,9 @@ jobs:
     env:
       # Deploys stay off without this secret, which forks can't read.
       CAN_DEPLOY: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN != '' }}
+      # setup-toolchain already installs the tools. Without this, moon installs
+      # its own proto from ghcr.io, which refuses anonymous pulls.
+      MOON_TOOLCHAIN_FORCE_GLOBALS: "true"
     steps:
       - uses: actions/checkout@v7.0.1
         with:
