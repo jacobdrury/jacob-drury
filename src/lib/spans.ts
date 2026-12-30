@@ -13,7 +13,7 @@ export interface Span {
 	hue: number;
 	summary?: string;
 	points?: string[];
-	college?: boolean;
+	support?: boolean;
 }
 
 export const now = currentMonth();
@@ -55,9 +55,9 @@ export const spans: Span[] = companies
 	.flat();
 
 export const firstStart = Math.min(...starts);
-/** The first job after college. */
+/** The first engineering job. */
 export const engineeringStart =
-	starts[roles.findIndex(({ college }) => !college)];
+	starts[roles.findIndex(({ support }) => !support)];
 
 export const domain = {
 	start: firstStart - 1.5,

@@ -51,7 +51,7 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 		<div class="minimap" id="minimap">
 			<div class="mini-spans" aria-hidden="true">
 				{spans.map((span) => (
-					<i class:list={["hued", span.parent ? "role" : "company", span.college && "college"]} style={spanStyle(span)} />
+					<i class:list={["hued", span.parent ? "role" : "company", span.support && "support"]} style={spanStyle(span)} />
 				))}
 			</div>
 			<div class="window" id="window">
@@ -74,7 +74,7 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 		<div class="rows" id="rows" role="tree" aria-label="Companies and roles, newest first" aria-describedby="keys">
 			{spans.map((span) => (
 				<div
-					class:list={["row", "hued", span.parent ? "role" : "company", !span.end && "open before", span.college && "college outside"]}
+					class:list={["row", "hued", span.parent ? "role" : "company", !span.end && "open before", span.support && "support"]}
 					style={spanStyle(span)}
 					id={span.id}
 					data-parent={span.parent}
@@ -84,7 +84,7 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 					aria-level={span.parent ? 2 : 1}
 					aria-expanded={span.parent ? undefined : "true"}
 					aria-selected={span.id === selected ? "true" : "false"}
-					aria-label={`${span.title}, ${spanDates(span)}, ${spanDuration(span)}${span.college ? ", during college" : ""}`}
+					aria-label={`${span.title}, ${spanDates(span)}, ${spanDuration(span)}`}
 					tabindex={span.id === selected ? 0 : -1}
 				>
 					<div class="label">
@@ -94,7 +94,7 @@ const total = { ...spans[0], start: engineeringStart, end: undefined };
 						{span.summary && <span class="summary">{span.summary}</span>}
 					</div>
 					<div class="track">
-						<div class="bar"><span class="bar-label mono"><Duration span={span} />{span.college && ", during college"}</span></div>
+						<div class="bar"><span class="bar-label mono"><Duration span={span} /></span></div>
 					</div>
 				</div>
 			))}

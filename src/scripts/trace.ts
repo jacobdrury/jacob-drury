@@ -129,11 +129,10 @@ function draw() {
 		else if (spanStart >= end) row.dataset.off = "right";
 		else delete row.dataset.off;
 		const shown = Math.min(spanEnd, end) - Math.max(spanStart, start);
-		const college = row.classList.contains("college");
 		const needed = labelWidth(row);
 		const narrow = shown * monthWidth < needed;
 		const room = (end - spanEnd) * monthWidth >= needed;
-		row.classList.toggle("outside", room && (narrow || college));
+		row.classList.toggle("outside", room && narrow);
 		row.classList.toggle("before", narrow && !room);
 	}
 
@@ -212,7 +211,7 @@ function zoomTo(row: HTMLElement) {
 }
 
 // On phones, zoom changes how tall a month is.
-const monthHeight = { min: 14, max: 34 };
+const monthHeight = { min: 17, max: 34 };
 let height = monthHeight.min;
 
 function setHeight(next: number, y = innerHeight / 2) {

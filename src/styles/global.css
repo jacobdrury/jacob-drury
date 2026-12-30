@@ -855,8 +855,8 @@ kbd {
 	}
 }
 
-/* College jobs sit back from the engineering roles. */
-.college {
+/* Support jobs sit back from the engineering roles. */
+.support {
 	--c: oklch(0.65 0.035 var(--h));
 	--tint: 0.014;
 }
@@ -1545,7 +1545,7 @@ kbd {
 @media (max-width: 719px) {
 	.app {
 		--gutter: 16px;
-		--ppm: 14px;
+		--ppm: 17px;
 	}
 
 	.topbar {
