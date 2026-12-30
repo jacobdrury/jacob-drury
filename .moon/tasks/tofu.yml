@@ -1,0 +1,52 @@
+# Tasks for every project tagged opentofu.
+inheritedBy:
+  tags: "opentofu"
+
+fileGroups:
+  config:
+    - "**/*.tf"
+    - ".terraform.lock.hcl"
+    - "moon.yml"
+
+implicitInputs:
+  - "/.moon/scripts/tofu/env.sh"
+  - "/.moon/tasks/tofu.yml"
+
+taskOptions:
+  cache: false
+  runInCI: true
+
+# moon ci also runs tasks that depend on the ones you name. Pull requests must
+# pass --downstream=none, or :plan would run :apply too.
+tasks:
+  init:
+    script: |
+      source "${MOON_WORKSPACE_ROOT}/.moon/scripts/tofu/env.sh"
+      exec tofu init
+    inputs: ["@group(config)"]
+    outputs: [".terraform"]
+    options:
+      cache: true
+
+  validate:
+    deps: ["init"]
+    script: |
+      source "${MOON_WORKSPACE_ROOT}/.moon/scripts/tofu/env.sh"
+      exec tofu validate
+    inputs: ["@group(config)"]
+
+  plan:
+    deps: ["init"]
+    script: |
+      source "${MOON_WORKSPACE_ROOT}/.moon/scripts/tofu/env.sh"
+      exec tofu plan -out=.tofu.plan
+    inputs: ["@group(config)"]
+    outputs: [".tofu.plan"]
+
+  # moon ci picks tasks by their own inputs, so these must match plan's.
+  apply:
+    deps: ["plan"]
+    script: |
+      source "${MOON_WORKSPACE_ROOT}/.moon/scripts/tofu/env.sh"
+      exec tofu apply .tofu.plan
+    inputs: ["@group(config)"]

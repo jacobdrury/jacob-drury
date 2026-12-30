@@ -1,0 +1,14 @@
+id: "cloudflare"
+layer: "configuration"
+stack: "infrastructure"
+
+project:
+  name: "Cloudflare"
+  description: "Domain, www redirect and state bucket for jacobdrury.com."
+
+tags: ["opentofu"]
+
+env:
+  TOFU_SECRET_CLOUDFLARE_API_TOKEN: "op://Portfolio/Cloudflare API token/credential"
+  TOFU_SECRET_AWS_ACCESS_KEY_ID: "op://Portfolio/R2 tofu state/access key id"
+  TOFU_SECRET_AWS_SECRET_ACCESS_KEY: "op://Portfolio/R2 tofu state/secret access key"

@@ -37,11 +37,16 @@ Jobs, projects and links are in `src/data/profile.ts`. List roles oldest first. 
 
 ## Hosting
 
-GitHub Pages still serves the old site at https://jacobdrury.com from the root of `master`. Don't merge this branch into `master`, because Pages would publish the source files.
+Cloudflare Workers serves the site as [static assets](https://developers.cloudflare.com/workers/static-assets/).
 
-The new site is set up for [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) in `wrangler.jsonc`. It deploys to a `workers.dev` test address until launch.
+- `wrangler.jsonc` sets how the built files are served. `moon run :deploy` builds and uploads them.
+- `infrastructure/cloudflare` is an OpenTofu project for the domain, the `www` redirect and the R2 bucket that holds its state. `moon run cloudflare:plan` shows changes and `moon run cloudflare:apply` makes them.
 
-CI deploys `main` and uploads a preview for each pull request. It needs two settings in the GitHub repository:
+CI deploys both from `main`. On pull requests it uploads a preview and shows the infrastructure plan.
 
-- A variable named `CLOUDFLARE_ACCOUNT_ID`. Deploys are off while it is missing.
-- A secret named `CLOUDFLARE_API_TOKEN`. Limit it to Workers Scripts: Edit on that account, plus Workers Routes: Edit on the `jacobdrury.com` zone.
+Secrets are in the `Portfolio` vault in 1Password. Local tasks read them with `op`. CI reads them with a service account token, saved in GitHub as `OP_SERVICE_ACCOUNT_TOKEN`. Deploys are off while that secret is missing.
+
+| 1Password item | Fields | Access |
+| --- | --- | --- |
+| Cloudflare API token | `credential` | Account: Workers Scripts and Workers R2 Storage. Zone `jacobdrury.com`: DNS, Workers Routes and Single Redirect. All set to Edit. |
+| R2 tofu state | `access key id`, `secret access key` | Object Read & Write on the `jacob-drury-tofu-state` bucket |

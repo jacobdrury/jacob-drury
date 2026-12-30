@@ -25,3 +25,10 @@ npm-debug.log*
 # moon
 .moon/cache
 .moon/docker
+
+# OpenTofu
+.terraform/
+.tofu.plan
+*.tfstate
+*.tfstate.*
+*.tfvars

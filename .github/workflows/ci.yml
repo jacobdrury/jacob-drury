@@ -1,4 +1,4 @@
-# Lint, typecheck, and build via moon ci, then deploy to Cloudflare.
+# Check and build via moon ci, then deploy the site and its infrastructure.
 name: CI
 
 on:
@@ -19,6 +19,9 @@ jobs:
   ci:
     name: moon ci
     runs-on: ubuntu-latest
+    env:
+      # Deploys stay off without this secret, which forks can't read.
+      CAN_DEPLOY: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -32,24 +35,43 @@ jobs:
       # By default moon also runs tasks that depend on these, which would deploy.
       - run: moon ci :check :typecheck :build --downstream=none
 
+      - name: Load secrets from 1Password
+        if: env.CAN_DEPLOY == 'true'
+        uses: 1password/load-secrets-action@v5.0.2
+        with:
+          export-env: true
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          CLOUDFLARE_API_TOKEN: op://Portfolio/Cloudflare API token/credential
+          AWS_ACCESS_KEY_ID: op://Portfolio/R2 tofu state/access key id
+          AWS_SECRET_ACCESS_KEY: op://Portfolio/R2 tofu state/secret access key
+
+      - name: Plan infrastructure
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'pull_request'
+        run: moon ci :validate :plan --downstream=none
+
+      # The preview link is in this step's log.
+      - name: Deploy preview
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'pull_request'
+        run: moon run :deploy-preview -- --preview-alias "pr-${PR_NUMBER}"
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - name: Deploy site
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'push'
+        run: moon run :deploy
+
+      # A push can hold several commits, so compare against all of them.
+      - name: Apply infrastructure
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'push'
+        env:
+          MOON_BASE: ${{ github.event.before }}
+          MOON_HEAD: ${{ github.sha }}
+        run: |
+          if [[ "$MOON_BASE" =~ ^0+$ ]]; then unset MOON_BASE; fi
+          moon ci :apply
+
       - uses: moonrepo/run-report-action@v1.10.0
         if: github.event_name == 'pull_request' && (success() || failure())
         with:
           access-token: ${{ secrets.GITHUB_TOKEN }}
-
-      # Deploys stay off until the CLOUDFLARE_ACCOUNT_ID variable is set.
-      - name: Deploy
-        if: vars.CLOUDFLARE_ACCOUNT_ID && github.event_name == 'push'
-        run: moon run :deploy
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-
-      # Forks can't read the token. The preview link is in this step's log.
-      - name: Preview
-        if: vars.CLOUDFLARE_ACCOUNT_ID && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        run: moon run :deploy-preview -- --preview-alias "pr-${PR_NUMBER}"
-        env:
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

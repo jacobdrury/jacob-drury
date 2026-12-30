@@ -1,3 +1,8 @@
 node = "24.24.0"
 npm = "12.2.3"
 moon = "2.6.10"
+# renovate: datasource=github-releases depName=opentofu/opentofu
+tofu = "1.13.9"
+
+[plugins.tools]
+tofu = "https://raw.githubusercontent.com/appthrust/proto-toml-plugins/main/tofu/plugin.toml"

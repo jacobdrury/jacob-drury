@@ -56,7 +56,7 @@ tasks:
       cache: false
       runInCI: false
 
-  # CI runs these two with CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN set.
+  # CI runs these two with CLOUDFLARE_API_TOKEN set.
   deploy:
     command: "wrangler deploy"
     description: "Deploy the site to Cloudflare"

@@ -1,6 +1,9 @@
 # https://moonrepo.dev/docs/config/workspace
 projects:
-  portfolio: "."
+  sources:
+    portfolio: "."
+  globs:
+    - "infrastructure/*/moon.yml"
 
 vcs:
   defaultBranch: "main"
