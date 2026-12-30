@@ -48,5 +48,5 @@ Secrets are in the `Portfolio` vault in 1Password. Local tasks read them with `o
 
 | 1Password item | Fields | Access |
 | --- | --- | --- |
-| Cloudflare API token | `credential` | Account: Workers Scripts and Workers R2 Storage. Zone `jacobdrury.com`: DNS, Workers Routes and Single Redirect. All set to Edit. |
+| Cloudflare API token | `credential` | Account: Workers Scripts and Workers R2 Storage. Zone `jacobdrury.com`: DNS, Workers Routes and Dynamic URL Redirects. All set to Edit. |
 | R2 tofu state | `access key id`, `secret access key` | Object Read & Write on the `jacob-drury-tofu-state` bucket |
