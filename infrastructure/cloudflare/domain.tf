@@ -23,19 +23,29 @@ resource "cloudflare_ruleset" "redirects" {
   kind    = "zone"
   phase   = "http_request_dynamic_redirect"
 
-  rules = [{
-    ref         = "www_to_apex"
-    description = "Send www to ${local.domain}"
-    expression  = "(http.host eq \"www.${local.domain}\")"
-    action      = "redirect"
-    action_parameters = {
-      from_value = {
-        status_code           = 301
-        preserve_query_string = true
-        target_url = {
-          expression = "concat(\"https://${local.domain}\", http.request.uri.path)"
+  rules = [
+    for rule in [
+      {
+        ref         = "www_to_apex"
+        description = "Send www to ${local.domain}"
+        expression  = "(http.host eq \"www.${local.domain}\")"
+      },
+      {
+        ref         = "http_to_https"
+        description = "Send HTTP to HTTPS"
+        expression  = "(http.host eq \"${local.domain}\" and not ssl)"
+      },
+      ] : merge(rule, {
+        action = "redirect"
+        action_parameters = {
+          from_value = {
+            status_code           = 301
+            preserve_query_string = true
+            target_url = {
+              expression = "concat(\"https://${local.domain}\", http.request.uri.path)"
+            }
+          }
         }
-      }
-    }
-  }]
+    })
+  ]
 }
