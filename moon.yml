@@ -1,4 +1,4 @@
-# https://moonrepo.dev/docs/config/project
+# https://titon.dev/moon/docs/project
 language: "typescript"
 layer: "application"
 stack: "frontend"

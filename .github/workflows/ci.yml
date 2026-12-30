@@ -22,16 +22,19 @@ jobs:
     env:
       # Deploys stay off without this secret, which forks can't read.
       CAN_DEPLOY: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN != '' }}
-      # setup-toolchain already installs the tools. Without this, moon installs
-      # its own proto from ghcr.io, which refuses anonymous pulls.
-      MOON_TOOLCHAIN_FORCE_GLOBALS: "true"
+      # moon 2.6.10 and the proto it installs still download plugins from
+      # ghcr.io/moonrepo, which stopped working when the organization became titon.
+      # Remove both here and in .prototools once the pinned moon defaults to titon.
+      # https://titon.dev/blog/titon-github-rename
+      MOON_BUILTIN_REGISTRY_NAMESPACE: "titon"
+      PROTO_BUILTIN_REGISTRY_NAMESPACE: "titon"
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           filter: blob:none
 
-      - uses: moonrepo/setup-toolchain@v0.6.5
+      - uses: titon/setup-toolchain@v0.6.6
         with:
           auto-install: true
 
@@ -74,7 +77,7 @@ jobs:
           if [[ "$MOON_BASE" =~ ^0+$ ]]; then unset MOON_BASE; fi
           moon ci :apply
 
-      - uses: moonrepo/run-report-action@v1.10.0
+      - uses: titon/moon-run-report@v2.0.0
         if: github.event_name == 'pull_request' && (success() || failure())
         with:
           access-token: ${{ secrets.GITHUB_TOKEN }}

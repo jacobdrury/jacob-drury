@@ -1,12 +1,8 @@
-# https://moonrepo.dev/docs/config/toolchain
+# https://titon.dev/moon/docs/toolchain
 # Versions are inherited from the root .prototools file.
-# ghcr.io/moonrepo refuses anonymous pulls, so load plugins from their GitHub releases.
 javascript:
-  plugin: "https://github.com/moonrepo/plugins/releases/download/javascript_toolchain-v1.3.2/javascript_toolchain.wasm"
   packageManager: "npm"
 
-node:
-  plugin: "https://github.com/moonrepo/plugins/releases/download/node_toolchain-v1.0.5/node_toolchain.wasm"
+node: {}
 
-npm:
-  plugin: "https://github.com/moonrepo/plugins/releases/download/node_depman_toolchain-v1.1.1/node_depman_toolchain.wasm"
+npm: {}
