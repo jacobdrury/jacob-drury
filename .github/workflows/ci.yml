@@ -1,0 +1,80 @@
+# Check and build via moon ci, then deploy the site and its infrastructure.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Never interrupt a deploy from main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ci:
+    name: moon ci
+    runs-on: ubuntu-latest
+    env:
+      # Deploys stay off without this secret, which forks can't read.
+      CAN_DEPLOY: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN != '' }}
+      # setup-toolchain already installs the tools. Without this, moon installs
+      # its own proto from ghcr.io, which refuses anonymous pulls.
+      MOON_TOOLCHAIN_FORCE_GLOBALS: "true"
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: moonrepo/setup-toolchain@v0.6.5
+        with:
+          auto-install: true
+
+      # By default moon also runs tasks that depend on these, which would deploy.
+      - run: moon ci :check :typecheck :build --downstream=none
+
+      - name: Load secrets from 1Password
+        if: env.CAN_DEPLOY == 'true'
+        uses: 1password/load-secrets-action@v5.0.2
+        with:
+          export-env: true
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          CLOUDFLARE_API_TOKEN: op://Portfolio/Cloudflare API token/credential
+          AWS_ACCESS_KEY_ID: op://Portfolio/R2 tofu state/access key id
+          AWS_SECRET_ACCESS_KEY: op://Portfolio/R2 tofu state/secret access key
+
+      - name: Plan infrastructure
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'pull_request'
+        run: moon ci :validate :plan --downstream=none
+
+      # The preview link is in this step's log.
+      - name: Deploy preview
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'pull_request'
+        run: moon run :deploy-preview -- --preview-alias "pr-${PR_NUMBER}"
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+      - name: Deploy site
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'push'
+        run: moon run :deploy
+
+      # A push can hold several commits, so compare against all of them.
+      - name: Apply infrastructure
+        if: env.CAN_DEPLOY == 'true' && github.event_name == 'push'
+        env:
+          MOON_BASE: ${{ github.event.before }}
+          MOON_HEAD: ${{ github.sha }}
+        run: |
+          if [[ "$MOON_BASE" =~ ^0+$ ]]; then unset MOON_BASE; fi
+          moon ci :apply
+
+      - uses: moonrepo/run-report-action@v1.10.0
+        if: github.event_name == 'pull_request' && (success() || failure())
+        with:
+          access-token: ${{ secrets.GITHUB_TOKEN }}

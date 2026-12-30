@@ -1,0 +1,11 @@
+---
+import { type Span, spanDuration } from "@/lib/spans";
+
+interface Props {
+	span: Span;
+}
+
+const { span } = Astro.props;
+---
+
+<time data-open-since={span.end ? undefined : span.start}>{spanDuration(span)}</time>

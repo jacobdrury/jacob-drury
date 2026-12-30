@@ -1,0 +1,72 @@
+# https://moonrepo.dev/docs/config/project
+language: "typescript"
+layer: "application"
+stack: "frontend"
+
+project:
+  name: "Portfolio"
+  description: "Jacob Drury's portfolio site."
+
+fileGroups:
+  site:
+    - "src/**/*"
+    - "public/**/*"
+    - "astro.config.mjs"
+    - "tsconfig.json"
+    - "package.json"
+    - "package-lock.json"
+
+tasks:
+  dev:
+    command: "astro dev"
+    description: "Start the dev server"
+    preset: "server"
+
+  build:
+    command: "astro build"
+    description: "Build the site to dist/"
+    inputs: ["@group(site)"]
+    outputs: ["dist"]
+
+  preview:
+    command: "astro preview"
+    description: "Serve the built site"
+    deps: ["build"]
+    preset: "server"
+
+  preview-cloudflare:
+    command: "wrangler dev"
+    description: "Serve the built site with Cloudflare's headers"
+    deps: ["build"]
+    preset: "server"
+
+  check:
+    command: "biome check ."
+    description: "Lint and check formatting"
+
+  typecheck:
+    command: "astro check"
+    description: "Check types"
+    inputs: ["@group(site)"]
+
+  format:
+    command: "biome format --write ."
+    description: "Format all files"
+    options:
+      cache: false
+      runInCI: false
+
+  # CI runs these two with CLOUDFLARE_API_TOKEN set.
+  deploy:
+    command: "wrangler deploy"
+    description: "Deploy the site to Cloudflare"
+    deps: ["build"]
+    options:
+      cache: false
+
+  deploy-preview:
+    command: "wrangler versions upload"
+    description: "Upload a preview. Pass -- --preview-alias NAME for a stable link"
+    deps: ["build"]
+    options:
+      cache: false

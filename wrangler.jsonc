@@ -1,0 +1,13 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "jacob-drury",
+	"compatibility_date": "2026-12-01",
+	"account_id": "ae322c0377392a008d6af780a890af30",
+	// OpenTofu manages jacobdrury.com, in infrastructure/cloudflare.
+	"workers_dev": true,
+	"preview_urls": true,
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "drop-trailing-slash"
+	}
+}

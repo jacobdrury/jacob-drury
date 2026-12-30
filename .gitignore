@@ -1,0 +1,34 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Local Cloudflare folder
+.wrangler/
+
+# moon
+.moon/cache
+.moon/docker
+
+# OpenTofu
+.terraform/
+.tofu.plan
+*.tfstate
+*.tfstate.*
+*.tfvars

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended", "customManagers:biomeVersions"],
+	"schedule": ["at any time"],
+	"reviewers": ["jacobdrury"],
+	"rangeStrategy": "pin",
+	"customManagers": [
+		{
+			"customType": "regex",
+			"description": "Plugin tools in .prototools, which the proto manager skips",
+			"managerFilePatterns": ["/^\\.prototools$/"],
+			"matchStrings": [
+				"# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[a-z0-9_-]+\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+			]
+		}
+	],
+	"packageRules": [
+		{
+			"description": "Group GitHub Actions bumps",
+			"matchManagers": ["github-actions"],
+			"groupName": "github actions"
+		}
+	]
+}

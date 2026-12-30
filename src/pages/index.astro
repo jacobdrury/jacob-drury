@@ -1,0 +1,67 @@
+---
+import "@/styles/global.css";
+import Check from "~icons/lucide/check";
+import Copy from "~icons/lucide/copy";
+import GitHub from "~icons/lucide/github";
+import LinkedIn from "~icons/lucide/linkedin";
+import Inspector from "@/components/Inspector.astro";
+import Projects from "@/components/Projects.astro";
+import Timeline from "@/components/Timeline.astro";
+import { domain, now, spans } from "@/lib/spans";
+import {
+	education,
+	email,
+	employer,
+	jobTitle,
+	links,
+	name,
+} from "@/data/profile";
+import Layout from "@/layouts/Layout.astro";
+
+const selected =
+	spans.find(({ parent, end }) => parent && !end)?.id ?? spans[0].id;
+const icons: Record<string, typeof GitHub> = { GitHub, LinkedIn };
+---
+
+<Layout>
+	<main id="app" class="app" data-inspector="auto" style={`--now:${now};--d0:${domain.start};--d1:${domain.end}`}>
+		<header class="topbar">
+			<div class="who">
+				<h1>{name}</h1>
+				<p>{jobTitle} at {employer}</p>
+			</div>
+			<p class="education">
+				<span>{education.degree}, {education.year}</span>
+				<span>{education.school}</span>
+			</p>
+			<address>
+				<span class="email">
+					<a href={email.href} id="address">{email.label}</a>
+					<button type="button" id="copy" data-email={email.label} aria-label="Copy email address" title="Copy email address">
+						<Copy aria-hidden="true" /><Check aria-hidden="true" />
+					</button>
+					<span class="notice" role="status" id="status"></span>
+				</span>
+				{links.map(({ label, href }) => {
+					const Icon = icons[label];
+					return (
+						<a class="profile" href={href}>
+							{Icon && <Icon aria-hidden="true" />}{label}
+						</a>
+					);
+				})}
+			</address>
+		</header>
+		<div class="workspace">
+			<div class="main">
+				<Timeline selected={selected} />
+				<Projects />
+			</div>
+			<Inspector selected={selected} />
+		</div>
+	</main>
+</Layout>
+
+<script>
+	import "@/scripts/trace";
+</script>

@@ -1,0 +1,103 @@
+---
+import ChevronRight from "~icons/lucide/chevron-right";
+import Minus from "~icons/lucide/minus";
+import Plus from "~icons/lucide/plus";
+import { formatMonth, monthName, yearOf } from "@/lib/time";
+import Duration from "./Duration.astro";
+import {
+	domain,
+	engineeringStart,
+	firstStart,
+	now,
+	spanDates,
+	spanDuration,
+	spanStyle,
+	spans,
+} from "@/lib/spans";
+
+interface Props {
+	selected: string;
+}
+
+const { selected } = Astro.props;
+const ticks = Array.from(
+	// Five more years, so the page stays right between builds.
+	{ length: Math.floor(now) - Math.ceil(domain.start) + 61 },
+	(_, i) => Math.ceil(domain.start) + i,
+);
+const tickKind = (at: number) =>
+	at % 12 === 0 ? "year" : at % 3 === 0 ? "quarter" : "month";
+const total = { ...spans[0], start: engineeringStart, end: undefined };
+---
+
+<section class="timeline" aria-labelledby="career">
+	<div class="toolbar">
+		<h2 id="career">Career</h2>
+		<p class="total mono"><Duration span={total} /> as an engineer</p>
+		<p class="hint" id="keys">
+			<span class="fine">Scroll to zoom, drag to pan.</span>
+			<span class="wide"><kbd>&uarr;</kbd><kbd>&darr;</kbd> walk, <kbd>Enter</kbd> open, <kbd>Z</kbd> zoom to span</span>
+		</p>
+		<span class="range mono" id="range">{formatMonth(firstStart)} to now</span>
+		<div class="zoom">
+			<button type="button" data-zoom="out" aria-label="Zoom out"><Minus aria-hidden="true" /></button>
+			<button type="button" data-zoom="in" aria-label="Zoom in"><Plus aria-hidden="true" /></button>
+			<button type="button" data-zoom="fit">Fit</button>
+		</div>
+	</div>
+
+	<div class="overview">
+		<p class="overview-label">Drag here to select a range</p>
+		<div class="minimap" id="minimap">
+			<div class="mini-spans" aria-hidden="true">
+				{spans.map((span) => (
+					<i class:list={["hued", span.parent ? "role" : "company", span.support && "support"]} style={spanStyle(span)} />
+				))}
+			</div>
+			<div class="window" id="window">
+				<span class="handle" role="slider" tabindex="0" data-edge="start" aria-label="Start of the visible range" aria-valuemin={domain.start} aria-valuemax={domain.end} aria-valuenow={domain.start}></span>
+				<span class="handle" role="slider" tabindex="0" data-edge="end" aria-label="End of the visible range" aria-valuemin={domain.start} aria-valuemax={domain.end} aria-valuenow={domain.end}></span>
+			</div>
+		</div>
+	</div>
+
+	<div class="plot" id="plot" data-level="year">
+		<div class="scale" aria-hidden="true">
+			{ticks.map((at) => (
+				<span class="tick" data-kind={tickKind(at)} style={`--at:${at}`} hidden={at > now}>
+					<b>{at % 12 === 0 ? yearOf(at) : monthName(at)}</b>
+				</span>
+			))}
+			<span class="now-line"><b>Now</b></span>
+			<span class="crosshair" id="crosshair"><b></b></span>
+		</div>
+		<div class="rows" id="rows" role="tree" aria-label="Companies and roles, newest first" aria-describedby="keys">
+			{spans.map((span) => (
+				<div
+					class:list={["row", "hued", span.parent ? "role" : "company", !span.end && "open before", span.support && "support"]}
+					style={spanStyle(span)}
+					id={span.id}
+					data-parent={span.parent}
+					data-start={span.start}
+					data-end={span.end}
+					role="treeitem"
+					aria-level={span.parent ? 2 : 1}
+					aria-expanded={span.parent ? undefined : "true"}
+					aria-selected={span.id === selected ? "true" : "false"}
+					aria-label={`${span.title}, ${spanDates(span)}, ${spanDuration(span)}`}
+					tabindex={span.id === selected ? 0 : -1}
+				>
+					<div class="label">
+						{!span.parent && <span class="toggle"><ChevronRight aria-hidden="true" /></span>}
+						<span class="title">{span.title}</span>
+						<span class="when mono"><Duration span={span} /></span>
+						{span.summary && <span class="summary">{span.summary}</span>}
+					</div>
+					<div class="track">
+						<div class="bar"><span class="bar-label mono"><Duration span={span} /></span></div>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
